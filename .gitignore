@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+
+# Tool folders
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# IDEs and coding tools
+.opencode
+.ropeproject/
+
+# Virtual environments and node modules
+.venv
+node_modules/
+
+# Lock files
+uv.lock
+
+# Dev stuff
+dev/
+
+# Possibly checked out dependencies
+fasthx/
+holm/
+htmui/
+htmy/
