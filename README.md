@@ -1,3 +1,7 @@
+# ARCHIVED
+
+`holm` skills now live in the [holm](https://github.com/volfpeter/holm) repository.
+
 # Agent skills for working with the holm - htmy - HTMX tech stack
 
 Study and adjust to your project and use-case.
