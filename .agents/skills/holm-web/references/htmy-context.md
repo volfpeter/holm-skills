@@ -9,6 +9,8 @@
 
 - `Metadata`: page- or action-specific metadata, access in `htmy` component: `Metadata.from_context(context)`
 
+For Jinja-specific context (`JinjaTemplates`, `DefaultSlots`, template variables), see `references/jinja.md`.
+
 ## Custom request processors
 
 Pass `request_processors` to `HTMY` to inject request-specific data into the `htmy` context:

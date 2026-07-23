@@ -14,6 +14,7 @@ description: >
 - `htmy`: async, pure-Python HTML component engine; JSX-like syntax with `html.div(...)`, full typing, async support, and context (no prop drilling)
 - `FastHX` (`fasthx.htmy.HTMY`): the rendering layer; `htmy.page()` renders HTML for all requests; `htmy.hx()` renders HTML only for HTMX requests, otherwise keeps FastAPI route behavior
 - `holm`: file-system based routing (similar to Next.js), automatic layout composition, page metadata, actions, and submit handlers
+- Optional Jinja2 layout/template support via `layout.jinja` and `holm.JinjaTemplate` — see `references/jinja.md`
 
 ## Application initialization
 
@@ -25,7 +26,9 @@ app = App()
 
 Call `holm.App()` directly within a module in the root application package
 
-Optional: pass an pre-configured `FastAPI` app or a custom `fasthx.htmy.HTMY` instance
+Optional:
+- pass a pre-configured `FastAPI` app
+- pass a custom `fasthx.htmy.HTMY` renderer
 
 ## File-system based routing
 
@@ -33,8 +36,8 @@ Optional: pass an pre-configured `FastAPI` app or a custom `fasthx.htmy.HTMY` in
 |------|---------|-------------|
 | `page.py` | Page callable | GET `/` |
 | `page.py` + `handle_submit` | Submit handler | POST `/` |
-| `layout.py` | Layout callable | wraps pages/layouts in subpackages |
-| `layout.html` | HTML-based layout (alternative to `layout.py`) | — |
+| `layout.py` | Layout callable,  wraps pages/layouts in subpackages | — |
+| `layout.jinja` | Jinja2-based layout (alternative to `layout.py`) | — |
 | `actions.py` | Action functions decorated with `@action.*` | custom paths/methods |
 | `api.py` | `APIRouter` (JSON or rendering APIs) | custom paths/methods |
 | `error.py` / `errors.py` | Error handlers (root only) | — |
@@ -70,13 +73,14 @@ def some_page(request: Request) -> ComponentType:
 | File | Load when… |
 |------|------------|
 | `references/layouts.md` | Creating or modifying layouts |
+| `references/jinja.md` | Using Jinja2 templates/layouts (`layout.jinja`, `JinjaTemplate`) |
 | `references/pages.md` | Creating or modifying pages or page metadata |
 | `references/actions.md` | Creating actions or HTMX partials |
 | `references/forms.md` | Creating submit handlers or form submissions |
 | `references/apis.md` | Creating custom `api.py` routers with JSON or mixed rendering |
 | `references/htmx-integration.md` | Adding HTMX interactivity, partial rendering, or boosted navigation |
 | `references/htmy-context.md` | Working with the htmy rendering context or request processors |
-| `references/htmy-essentials.md` | Creating or modifying `htmy` components |
+| `references/htmy.md` | Creating or modifying `htmy` components |
 | `references/error-handling.md` | Setting up custom error handlers |
 | `references/gotchas.md` | Debugging unexpected behavior or verifying correctness |
 
@@ -90,4 +94,3 @@ def some_page(request: Request) -> ComponentType:
 6. Strongly prefer `ComponentType` and `ComponentSequence` return type annotations over `Component` to component nesting problems!
 7. `holm` uses `htmy.page()` for both pages and actions automatically. Actions always return HTML, `api.py` if you need standard FastAPI behavior
 8. Path parameters from `_id_` or `{id}` packages are available as standard FastAPI dependencies in pages, layouts, actions, metadata, and APIs
-9. HTML layouts (`layout.html`) are processed with `str.format()` syntax; use `<!-- slot[children] -->` for content injection, use `htmy.Snippet` for more complex cases 

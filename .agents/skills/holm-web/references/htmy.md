@@ -1,4 +1,4 @@
-# htmy essentials
+# htmy
 
 Any object with a sync or async `htmy(context: Context)` method is a component
 
@@ -70,7 +70,7 @@ Attribute formatting:
 
 ## Snippets and Markdown (`snippet.py`, `md.py`)
 
-Use `Snippet` or `MD` for static HTML/markdown instead of building large component trees
+Use `Snippet` or `MD` for static HTML/markdown instead of building large component trees. For `holm` Jinja layouts, see `references/jinja.md`; `Snippet` is a lower-level `htmy` tool.
 
 ```python
 from htmy import Snippet, Slots, md
@@ -79,12 +79,16 @@ Snippet("template.html", text_resolver=Slots({"header": my_header()}))
 md.MD("page.md")
 ```
 
-- `Slots` replaces `<!-- slot[key] -->` with component.
+- `Slots` replaces `<!-- slot[key] -->` with component (this is `htmy.Snippet` syntax, not `layout.jinja`)
 - `MD` parses markdown, uses `MarkdownParser` from context
 - Input is treated as **trusted**! Always escape untrusted input first!
 
-## Utils (`utils.py`)
+## Utils (htmy `utils.py`)
 
 - `join_components(components, separator, pad=False)`: generator
 - `join(*items, separator=" ")`: join strings, skip `None`, alias: `join_classes`
 - `is_component_sequence()`, `as_component_sequence()`, `as_component_type()`
+
+## Jinja templates
+
+`holm` supports Jinja2 templates as `htmy` components (`holm.JinjaTemplate`) and `layout.jinja` layouts. See `references/jinja.md` — only relevant when using Jinja in holm.

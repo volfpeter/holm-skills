@@ -31,14 +31,9 @@ def _layout_component(children: ComponentType, context: Context) -> ComponentSeq
 - Sub-package layouts wrap their own pages and are themselves wrapped by parent layouts
 - Can provide `htmy` context for the entire subtree with a `ContextProvider` component
 
-## HTML layouts (`layout.html`)
+## Jinja layouts (`layout.jinja`)
 
-Alternative to `layout.py`, uses Python `str.format()` syntax
-
-- `<!-- slot[children] -->` for content injection
-- Page metadata accessible as `metadata`
-- FastAPI request accessible as `request`
-- If both `layout.py` and `layout.html` exist, the Python layout takes precedence, useful pattern with `Snippet()` in `layout.py` to customize `layout.html` rendering
+Alternative to `layout.py`: standard Jinja2 templates picked up automatically when present in a package. If both `layout.py` and `layout.jinja` exist, the Python layout takes precedence. See `references/jinja.md` for full details.
 
 ## `without_layout()`
 
